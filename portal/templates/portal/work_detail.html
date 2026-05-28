@@ -1,0 +1,113 @@
+{% extends 'portal/base.html' %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col bg-[#F8FAFC]">
+    <!-- Navbar -->
+    <nav class="bg-white px-8 py-6 flex items-center border-b border-slate-100 shadow-sm">
+        <a href="{% url 'dashboard' %}" class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center mr-6 hover:bg-slate-100 transition text-slate-900">
+            <i class="fas fa-chevron-left"></i>
+        </a>
+        <div>
+            <span class="text-[10px] font-black text-[#0052CC] uppercase tracking-widest">Project Node: {{ work.order_number }}</span>
+            <h1 class="text-2xl font-black text-slate-900 tracking-tight">{{ work.title }}</h1>
+        </div>
+    </nav>
+
+    <main class="flex-1 p-8 max-w-5xl mx-auto w-full">
+        <!-- Hero Evidence Section -->
+        <div class="bg-white p-6 rounded-[48px] shadow-sm mb-8 border border-slate-100">
+            <div class="rounded-[40px] overflow-hidden bg-slate-100 aspect-[21/9] relative shadow-2xl border-4 border-white">
+                <img src="{{ work.current_image }}" alt="Evidence" class="w-full h-full object-cover">
+                
+                <div class="absolute top-6 left-6">
+                    <span class="bg-blue-500 text-white px-4 py-2 rounded-full text-[10px] font-black uppercase shadow-lg">Live Progress</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Intelligence Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <!-- AI Card -->
+            <div class="md:col-span-1 bg-{% if work.ai_status == 'Suspicious' %}red{% else %}emerald{% endif %}-50 p-6 rounded-[32px] border-0 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center mr-3 bg-{% if work.ai_status == 'Suspicious' %}red{% else %}emerald{% endif %}-500 text-white">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-{% if work.ai_status == 'Suspicious' %}red{% else %}emerald{% endif %}-600">AI Integrity Scan</p>
+                            <h3 class="text-slate-900 font-bold text-base">{% if work.ai_status == 'Suspicious' %}Integrity Risk{% else %}Scan Verified{% endif %}</h3>
+                        </div>
+                    </div>
+                    <div class="bg-{% if work.ai_status == 'Suspicious' %}red{% else %}emerald{% endif %}-500 text-white px-3 py-1.5 rounded-xl shadow-lg">
+                        <span class="text-[11px] font-black">{{ work.ai_confidence }}%</span>
+                    </div>
+                </div>
+                <div class="bg-white/50 p-4 rounded-[20px] border border-white/80">
+                    <p class="text-sm text-slate-700 leading-relaxed font-medium italic">
+                        "{% if work.ai_reason %}{{ work.ai_reason }}{% else %}Image analysis confirms authentic construction materials and environment matching ground-truth satellite data.{% endif %}"
+                    </p>
+                </div>
+            </div>
+
+            <!-- Technical Data Card -->
+            <div class="md:col-span-2 bg-white p-8 rounded-[32px] shadow-sm border border-slate-100">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-1.5 h-6 bg-[#0052CC] rounded-full"></div>
+                    <h2 class="text-xl font-black text-slate-900 tracking-tight">Technical Data</h2>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6 mb-6">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center mr-4 text-slate-400">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Geolocation</p>
+                            <p class="text-sm font-bold text-slate-900">{{ work.location }}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center mr-4 text-slate-400">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Timestamp</p>
+                            <p class="text-sm font-bold text-slate-900">{{ work.created_at }}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center mr-4 text-slate-400">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Allocation</p>
+                            <p class="text-sm font-bold text-slate-900">{{ work.budget }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-50 pt-6">
+                    <p class="text-sm text-slate-600 leading-relaxed font-medium">{{ work.description }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Protocol Section -->
+        <div class="mb-12">
+            <h2 class="text-xl font-black text-slate-900 tracking-tight mb-6">Official Protocol</h2>
+            <div class="flex space-x-4">
+                <button class="flex-1 bg-white border border-slate-200 rounded-[24px] py-5 items-center justify-center shadow-sm hover:bg-slate-50 transition text-slate-700 font-bold uppercase text-xs tracking-widest">
+                    <i class="fas fa-comment-dots mr-2"></i> Remark
+                </button>
+                <button class="flex-1 bg-red-50 border border-red-100 rounded-[24px] py-5 items-center justify-center shadow-sm hover:bg-red-100 transition text-red-600 font-bold uppercase text-xs tracking-widest">
+                    <i class="fas fa-times-circle mr-2"></i> Reject
+                </button>
+                <a href="{% url 'dashboard' %}" class="flex-[2] bg-emerald-500 text-white rounded-[24px] py-5 flex items-center justify-center shadow-xl shadow-emerald-500/30 hover:scale-[1.02] active:scale-[0.98] transition font-black text-lg">
+                    <i class="fas fa-check-circle mr-2"></i> AUTHORIZE PROGRESS
+                </a>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

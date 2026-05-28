@@ -1,0 +1,82 @@
+{% extends 'portal/base.html' %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="bg-white px-8 py-6 flex justify-between items-center border-b border-slate-100 shadow-sm">
+        <div class="flex items-center">
+            <a href="{% url 'dashboard' %}" class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center mr-6 hover:bg-slate-100 transition text-slate-900">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+            <div>
+                <span class="text-[10px] font-black text-[#0052CC] uppercase tracking-widest">New Node Entry</span>
+                <h1 class="text-2xl font-black text-slate-900 tracking-tight">Data Ingestion</h1>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 p-8 max-w-4xl mx-auto w-full">
+        <form method="POST" class="space-y-8">
+            {% csrf_token %}
+            
+            <!-- Basic Info Card -->
+            <div class="bg-white p-8 rounded-[40px] shadow-sm border border-slate-100">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-8 bg-[#0052CC] rounded-full"></div>
+                    <h2 class="text-xl font-black text-slate-900 tracking-tight">Project Coordinates</h2>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-2">Work Title</label>
+                        <input type="text" name="title" required placeholder="e.g., Highway Bridge Repair" class="w-full bg-slate-50 border border-slate-100 rounded-[20px] px-6 py-4 text-slate-900 focus:border-[#0052CC] focus:ring-4 focus:ring-blue-500/10 outline-none transition">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-2">Department</label>
+                            <input type="text" name="department" required placeholder="PWD / Irrigation" class="w-full bg-slate-50 border border-slate-100 rounded-[20px] px-6 py-4 text-slate-900 focus:border-[#0052CC] outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-2">Budget Allocation (Cr)</label>
+                            <input type="number" step="0.1" name="budget" required placeholder="0.0" class="w-full bg-slate-50 border border-slate-100 rounded-[20px] px-6 py-4 text-slate-900 focus:border-[#0052CC] outline-none transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-2">Location / Zone</label>
+                        <div class="relative">
+                            <i class="fas fa-map-marker-alt absolute left-6 top-5 text-[#0052CC]"></i>
+                            <input type="text" name="location" required placeholder="Tap to capture live GPS" class="w-full bg-slate-50 border border-slate-100 rounded-[20px] pl-14 pr-6 py-4 text-slate-900 focus:border-[#0052CC] outline-none transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description Card -->
+            <div class="bg-white p-8 rounded-[40px] shadow-sm border border-slate-100">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-2 h-8 bg-amber-400 rounded-full"></div>
+                    <h2 class="text-xl font-black text-slate-900 tracking-tight">Technical Overview</h2>
+                </div>
+                <div>
+                    <textarea name="description" required rows="4" placeholder="Briefly describe the current status..." class="w-full bg-slate-50 border border-slate-100 rounded-[20px] px-6 py-4 text-slate-900 focus:border-amber-400 outline-none transition resize-none"></textarea>
+                </div>
+            </div>
+
+            <!-- AI Warning Box -->
+            <div class="bg-blue-50 p-6 rounded-[24px] border border-blue-100 flex items-start space-x-4">
+                <i class="fas fa-shield-alt text-[#0052CC] text-xl mt-1"></i>
+                <div>
+                    <h3 class="text-[#0052CC] font-black text-sm uppercase tracking-widest">AI Integrity Active</h3>
+                    <p class="text-blue-800 text-sm mt-1 font-medium">WorkLens AI will automatically cross-reference uploaded metadata with satellite imagery to prevent fraud.</p>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-slate-900 text-white py-5 rounded-[24px] font-black text-lg shadow-xl hover:scale-[1.01] active:scale-[0.99] transition">
+                INITIALIZE NODE
+            </button>
+        </form>
+    </main>
+</div>
+{% endblock %}

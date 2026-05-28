@@ -1,0 +1,105 @@
+{% extends 'portal/base.html' %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="bg-white px-8 py-6 flex justify-between items-center border-b border-slate-100 rounded-b-[40px] shadow-sm">
+        <div>
+            <div class="flex items-center space-x-2 text-[#0052CC]">
+                <i class="fas fa-th-large"></i>
+                <span class="text-[10px] font-black uppercase tracking-widest">WorkLens Active</span>
+            </div>
+            <h1 class="text-2xl font-black text-slate-900 tracking-tight">System Node</h1>
+        </div>
+        <div class="flex items-center space-x-6">
+            <a href="{% url 'create_work' %}" class="bg-[#0052CC] text-white px-6 py-3 rounded-2xl font-bold text-sm shadow-lg shadow-blue-500/30 transition hover:scale-105 active:scale-95">
+                <i class="fas fa-plus mr-2"></i> New Entry
+            </a>
+            <div class="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center border border-slate-100 relative">
+                <i class="fas fa-bell text-slate-700"></i>
+                <div class="absolute top-3 right-3 w-3 h-3 bg-red-500 rounded-full border-2 border-white"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 p-8 max-w-7xl mx-auto w-full">
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="bg-blue-50 p-6 rounded-[32px] border border-blue-100 shadow-sm transition hover:shadow-md">
+                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-4 shadow-sm text-[#0052CC]">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest">Total Nodes</p>
+                <h3 class="text-3xl font-black text-[#0052CC] mt-1">{{ stats.total }}</h3>
+            </div>
+            <div class="bg-emerald-50 p-6 rounded-[32px] border border-emerald-100 shadow-sm">
+                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-4 shadow-sm text-emerald-600">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest">Verified</p>
+                <h3 class="text-3xl font-black text-emerald-600 mt-1">{{ stats.verified }}</h3>
+            </div>
+            <div class="bg-amber-50 p-6 rounded-[32px] border border-amber-100 shadow-sm">
+                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-4 shadow-sm text-amber-600">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest">In Queue</p>
+                <h3 class="text-3xl font-black text-amber-600 mt-1">{{ stats.pending }}</h3>
+            </div>
+            <div class="bg-red-50 p-6 rounded-[32px] border border-red-100 shadow-sm">
+                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-4 shadow-sm text-red-600">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest">Flagged</p>
+                <h3 class="text-3xl font-black text-red-600 mt-1">{{ stats.flagged }}</h3>
+            </div>
+        </div>
+
+        <!-- Operations Section -->
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-2xl font-black text-slate-900 tracking-tight">Field Operations</h2>
+                <p class="text-slate-400 text-sm font-bold">Live infrastructure tracking pipeline</p>
+            </div>
+            <button onclick="window.location.reload()" class="bg-white px-6 py-3 rounded-2xl border border-slate-200 text-[#0052CC] font-black text-[10px] uppercase tracking-widest shadow-sm hover:bg-slate-50">
+                Refresh Sync
+            </button>
+        </div>
+
+        <!-- Work Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for work in works %}
+            <a href="{% url 'work_detail' work.id %}" class="group">
+                <div class="bg-white rounded-[40px] p-6 shadow-sm border border-slate-100 transition-all duration-300 hover:shadow-2xl group-hover:-translate-y-2">
+                    <div class="relative rounded-[32px] overflow-hidden aspect-[4/3] mb-6">
+                        <img src="{{ work.current_image }}" alt="{{ work.title }}" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4">
+                            {% if work.ai_status == 'Likely Real' %}
+                            <span class="bg-emerald-500 text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase shadow-lg">Secure</span>
+                            {% else %}
+                            <span class="bg-red-500 text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase shadow-lg">Flagged</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-black text-[#0052CC] uppercase tracking-tighter">{{ work.type }} • {{ work.department }}</span>
+                        <h4 class="text-xl font-bold text-slate-900 mt-1 line-clamp-1">{{ work.title }}</h4>
+                        <div class="flex items-center mt-6">
+                            <div class="flex-1 bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-[#0052CC] h-full rounded-full" style="width: {{ work.progress }}%"></div>
+                            </div>
+                            <span class="text-[11px] font-black text-slate-500 ml-4">{{ work.progress }}%</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% empty %}
+            <div class="col-span-full py-20 text-center">
+                <i class="fas fa-folder-open text-slate-200 text-6xl mb-4"></i>
+                <p class="text-slate-400 font-bold">No active projects found in this node.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+{% endblock %}
